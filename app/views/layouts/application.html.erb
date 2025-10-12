@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Encurtador</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white shadow mb-8">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div>
+          <%= link_to "🔗 Encurtador", root_path, class: "text-2xl font-bold hover:text-blue-200" %>
+        </div>
+
+        <div class="flex space-x-4 items-center">
+          <% if user_signed_in? %>
+            <span class="text-sm">Olá, <%= current_user.email %></span>
+            <%= link_to "Meus Links", links_path, class: "hover:text-blue-200" %>
+            <%= button_to "Sair", destroy_user_session_path, method: :delete,
+                  class: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" %>
+          <% else %>
+            <%= link_to "Entrar", new_user_session_path, class: "hover:text-blue-200" %>
+            <%= link_to "Registrar", new_user_registration_path,
+                  class: "bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="max-w-6xl mx-auto px-4">
+      <% if notice %>
+        <p class="bg-green-100 text-green-700 p-2 rounded mb-4"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="bg-red-100 text-red-700 p-2 rounded mb-4"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

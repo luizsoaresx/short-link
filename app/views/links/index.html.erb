@@ -1,0 +1,28 @@
+<h1 class="text-2xl font-bold mb-6 text-gray-800">Meus Links</h1>
+
+<%= link_to "Novo Link", new_link_path, class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded shadow transition duration-150" %>
+
+<table class="mt-6 w-full border-collapse border border-gray-200">
+  <thead>
+    <tr class="bg-gray-100 border-b">
+      <th class="px-4 py-2 text-left">Original</th>
+      <th class="px-4 py-2 text-left">Encurtado</th>
+      <th class="px-4 py-2 text-left">Ações</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200">
+    <% @links.each do |link| %>
+      <tr>
+        <td class="px-4 py-3"><%= link.original_url %></td>
+        <td class="px-4 py-3">
+          <%= link_to link.short_code, short_path(link.short_code), 
+                target: "_blank", class: "text-blue-600 underline hover:text-blue-800 transition" %>
+        </td>
+        <td class="px-4 py-3 flex space-x-3">
+          <%= link_to "Editar", edit_link_path(link), class: "text-yellow-600 hover:text-yellow-800 transition" %>
+          <%= link_to "Excluir", link_path(link), data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" }, class: "text-red-600 hover:text-red-800 transition" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
