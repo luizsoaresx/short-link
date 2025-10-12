@@ -1,24 +1,12 @@
-# README
+<h1 align="center">short-link</h1>
+<p>Encurtador de URLs desenvolvido com Ruby on Rails.</p>
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+![Adobe Express - encurtador-video](https://github.com/user-attachments/assets/5af0e0ce-4cfd-4aad-84a4-43b480325508)
 
-Things you may want to cover:
+## Funcionalidades
+- Cadastro, login e logout de usuários.
+- Criação de links encurtados vinculados ao usuário.
+- Edição e exclusão de links próprios.
+- Redirecionamento da URL curta para a URL original.
 
-* Ruby version
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
